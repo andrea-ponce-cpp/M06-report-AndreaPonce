@@ -1,0 +1,129 @@
+---
+title: "M06-Reflection Essay-Advanced Data Wrangling"
+author: "Andrea Ponce"
+date: '`r format(Sys.time())`'
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+---
+
+## Question 1
+
+**Prompt: Summarize what you learned about Tidyverse tricks presented in Step 1 by focusing on the new things you learned that were not dealt with in M05.**
+
+One example from the video was the `count()` function. I already knew it could be used to count observations, but I did not know that it could also sort results, use weights to sum another column, or rename the output column. The speaker also showed that you can create a new grouped variable directly inside `count()`, such as grouping years into decades, which helps reduce extra coding steps.Another function that was new to me was `add_count()`. This function adds group counts directly back into the dataset, which makes it easier to filter or analyze groups that have a certain number of observations. I also learned that `summarize()` can create list columns, which allows more complex outputs, such as statistical models, to be stored in a table. This video helped me see that the tidyverse includes many small functions or shortcuts that can improve workflow and make data analysis a more efficient; they can make the wrangling process smoother and easier to manage.
+
+## Question 2
+
+**Prompt: What do you think about David Robinson's impromptu screencast performance in Step 2? How much were you able to understand?**
+
+I thought David Robinson’s screencast was helpful because he was analyzing a dataset that he had never seen before and it was a good example to see how to explore data in real life. He explained what questions he has about the data, and why he is choosing certain functions, so it made it a little easier to follow along. However, he codes quickly, so some parts were harder for me to fully follow along and understand what he did. I understood the general process, like cleaning the data, using functions from the tidyverse, and creating graphs with ggplot. When he did some of the more advanced coding I was not able to remember or fully process every detail. Overall, I was able to understand the main ideas of what he was doing, even if I did not understand every line of code. Watching the video helped me see how an experienced data analyst approaches a new dataset.
+
+## Question 3
+
+**Prompt: In Step 3, you saw two videos, one showing initial data cleaning and the other showing further cleaning. Describe the two processes. What are the big differences between the two? How do the differences result in the differences in final sample size?**
+
+In the first video, I leanred about the initial data cleaning process which focuses on preparing the dataset and making sure that only valid participants are included in the study. The data came from Prolific, which recruited participants, and Qualtrics, which hosted the survey. The second video focuses on further data cleaning. In this video, the dataset is already filtered to mostly valid participants, so the focus was more on cleaning the variables and preparing the data for analysis. One of the important steps I saw in the second video was when the professor checked response quality. The main difference between the two cleaning processes is their purpose. The initial cleaning focuses on removing participants who do not meet the study criteria or who have invaild/unreliable responses. The second further cleaning video focuses more on fixing the structure of the dataset and improving the quality of the variables so that the data can be analyzed correctly. Once the data was thorougly cleaned, the final sample size resulted in becoming smaller than the original dataset.
+
+## Question 4
+
+**Prompt: In Step 4, you learned how to create an Revealjs presentation. What's your impression of the Revealjs presentation? Describe its capabilities as you learned from the video. What are its strengths and weaknesses compared with PPT?**
+
+My impression is that Revealjs is a great tool for making presentations that are more interactive and customizable than a regular slide deck. It seems especially useful when working with data and code because it allows the presentation to be created directly from a Quarto file. One thing I found interesting is that Revealjs has many built-in features that can make a presentation more engaging. From the video, I learned that you can choose themes, add slide numbers, logos, transitions, and animations, etc. I also learned that Revealjs has useful audience features like overview mode, zooming in on slides, speaker view, chalkboard, etc, which lets the presenter limit and control what the audience sees on their own screens. Another feature that stood out to me is that Revealjs presentations can be published online very easily. It is a very useful feature that the themes can be customized with SCSS, which means the presentation can match a school or company brand. It makes me think of when I work in future jobs, how helpful knowing how to use a tool like this can be. Similar to Quarto documents colors, fonts, headings, etc, can all be changed through code. Compared to PowerPoint, I think Revealjs has more advanced features and is better for reproducible work. Since it is connected to code and data, it can update automatically if the data changes. At the same time, Revealjs requires more technical knowlege to use, whereas PowerPoint is friendly for all users at even beginner technicial level. It's faster and easier to use for quick slides that need to be created.
+
+## Question 5
+
+**Prompt: In Step 5, you were asked to create a Revealjs presentation. Provide a link to the presentation you published on the web. Briefly describe what the presentation is about. What did you learn about the Revealjs presentation from the experience?**
+
+https://andrea-ponce-cpp.github.io/M06-Revealjs-AndreaPonce/
+
+The Revealjs presentation I created explains my proposed marketing portfolio. The slides are a rough draft/outline of the structure of the website and the main sections it would include. The purpose of the presentation is to show how my portfolio website would organize my work, data visualizations, and marketing projects in a clear and professional way.
+
+From this experience, I learned how Revealjs presentations work in Quarto. I learned that slides can be created using markdown. I also learned how to render the slides into an HTML file and publish them online using GitHub Pages. It was similar to the publishing we have done before.
+
+## Question 6
+
+**Prompt: My advanced wrangling lecture in Step 6 introduced new concepts not covered in M05, such as joining relational databases. Pick three of them, describe when to use them, and give one coding example along with an output for each function. To clarify, you are expected to do literate programming by weaving your narratives with the code.**
+
+- left_join()
+
+This function is used when we want to combine two tables based on a shared column while keeping all rows from the first dataset.
+
+### Example
+
+```{r}
+library(dplyr)
+
+students <- data.frame(
+  id = c(1,2,3),
+  name = c("Andres","Liza","Chip")
+)
+
+grades <- data.frame(
+  id = c(1,2),
+  grade = c("A","B")
+)
+
+left_join(students, grades, by = "id")
+```
+
+In this example, the two datasets are joined using the id column. All students are kept in the result, but Chip does not have a matching grade, so the value shows as NA
+
+-across()
+
+This function is used when we want to apply the same operation to multiple columns at the same time.
+
+```{r}
+library(dplyr)
+
+scores <- data.frame(
+  math = c(80, 90, 70),
+  english = c(85, 88, 92)
+)
+
+scores %>%
+  summarise(across(everything(), mean))
+```
+
+In this example, it calculates the average of both columns at the same time, instead of writing separate code for each column.
+
+-case_when()
+
+Allows us to create a new variable by applying different conditions to the data.
+
+```{r}
+library(dplyr)
+
+scores <- data.frame(
+  score = c(95,80,65,50)
+)
+
+scores %>%
+  mutate(grade = case_when(
+    score >= 90 ~ "A",
+    score >= 75 ~ "B",
+    score >= 60 ~ "C",
+    TRUE ~ "D"
+  ))
+```
+
+This example creates a new column called grade based on the score values.
+
+## Question 7
+
+**Prompt: Data wrangling is like laying a foundation/basement for a building, while visualization is building a structure above the basement. Working in a basement is not a glamorous job at all. No one notices it; people will see what they can see above the ground and judge it, but without the hard work you did in the basement, the building will never stand well. Besides, wrangling is hard. You learned dplyr and tidyr in this module, but there is still more to learn in M07 and M08. What did you like the most about working with the tools you learned in this module? Elaborate on your point.**
+
+What I liked most about working with the tools in this module is how much easier they make working with messy data. Functions from packages like dplyr and tidyr help organize and clean data in a way that is easily understandable. Instead of writing long and complicated code, these tools allow us to change datasets using simple and readable commands. Overall, I found that data wrangling is an important step before visualization or analysis, it's essential because clean and well-organized data helps create better insights and more accurate results.
+
+## Question 8
+
+**Prompt: What seems to be the challenge, if any, for you when you try to master the wrangling tools? How may you be able to overcome the challenge? Let me share a little bit about my learning journey. The first time I saw David Robinson's performance, I was so impressed that I paused the video and typed his code. It took all day to type the code. That experience was very helpful, but I realized that I could shorten my learning curve by focusing on the basics. I couldn't understand a lot of the tools he was using. So, I tried to study those packages in Tidyverse and watch his video once in a while to check how much I improved. I found this method very effective. Thus, I believe that you will be ready to absorb online resources like YouTube much more effectively once you finish this program. Hope this experience helps you.**
+
+One challenge I have when learning data wrangling tools is remembering all the different functions and knowing when to use them. Since packages like dplyr and tidyr include many tools, it can sometimes feel overwhelming. Another challenge is understanding how different datasets connect to each other, especially when using joins or reshaping data. To overcome this challenge, I think it helps to focus on the basics and practice using the most common functions. As I get more comfortable with the core tools, it becomes easier to understand more advanced examples.
